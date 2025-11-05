@@ -1,0 +1,73 @@
+:root {
+  --bg-color: #f6f7f8;
+  --card-bg: #ffffff;
+  --accent: #a3b9c9;
+  --text-dark: #333;
+  --text-light: #555;
+  --cpu-color: #9bb7d4;
+  --memory-color: #c8a2c8;
+  --disk-color: #b2d8b2;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-dark);
+  text-align: center;
+  margin: 0;
+  padding: 40px;
+}
+
+h1 {
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 40px;
+  letter-spacing: 1px;
+}
+
+.dashboard {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.stat {
+  width: 260px;
+  background: var(--card-bg);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.title {
+  font-size: 1.1em;
+  color: var(--text-light);
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+
+.value {
+  font-size: 2em;
+  font-weight: bold;
+}
+
+.cpu { color: var(--cpu-color); }
+.memory { color: var(--memory-color); }
+.disk { color: var(--disk-color); }
+
+footer {
+  margin-top: 50px;
+  color: #777;
+  font-size: 0.9em;
+}
+
+@media (max-width: 600px) {
+  .dashboard { flex-direction: column; align-items: center; }
+}

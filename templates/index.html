@@ -1,0 +1,78 @@
+<!--<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>System Monitor</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 30px;
+        background-color: #f4f4f4;
+      }
+      h1 {
+        color: #333;
+      }
+      .stat {
+        background: white;
+        padding: 15px;
+        margin: 10px auto;
+        width: 300px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+    </style>
+    <script>
+      async function updateStats() {
+        const response = await fetch("/stats");
+        const data = await response.json();
+        document.getElementById("cpu").innerText = data.cpu + "%";
+        document.getElementById("memory").innerText = data.memory + "%";
+        document.getElementById("disk").innerText = data.disk + "%";
+      }
+      setInterval(updateStats, 2000);
+      window.onload = updateStats;
+    </script>
+  </head>
+  <body>
+    <h1>System Monitoring Dashboard</h1>
+    <div class="stat">CPU Usage: <span id="cpu"></span></div>
+    <div class="stat">Memory Usage: <span id="memory"></span></div>
+    <div class="stat">Disk Usage: <span id="disk"></span></div>
+  </body>
+</html>-->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>System Monitoring Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+  </head>
+  <body>
+    <h1>System Monitoring Dashboard</h1>
+
+    <div class="dashboard">
+      <div class="stat">
+        <div class="title">CPU Usage</div>
+        <div class="value cpu" id="cpu">--%</div>
+      </div>
+
+      <div class="stat">
+        <div class="title">Memory Usage</div>
+        <div class="value memory" id="memory">--%</div>
+      </div>
+
+      <div class="stat">
+        <div class="title">Disk Usage</div>
+        <div class="value disk" id="disk">--%</div>
+      </div>
+    </div>
+
+    <footer>Monitoring in real-time • Updated every 2 seconds</footer>
+  </body>
+</html>
